@@ -1,0 +1,20 @@
+# Local files
+**/build/
+*.iml
+*.jks
+*.keystore
+*.log
+*.swp
+.DS_Store
+.cxx/
+.env
+.env.local
+.externalNativeBuild/
+.gradle/
+.idea/
+Thumbs.db
+_site/
+app/build/
+build/
+captures/
+local.properties

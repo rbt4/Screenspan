@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+<title id="t">ScreenSpan before and after</title>
+<desc id="d">Left: a projector at an angle throws a crooked picture that misses the screen. Right: the movie fits the screen exactly and soft matching colour fills the wall around it.</desc>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25306b"/><stop offset=".55" stop-color="#c2517e"/><stop offset="1" stop-color="#ffb561"/></linearGradient>
+<linearGradient id="amb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a479a"/><stop offset=".55" stop-color="#b04a78"/><stop offset="1" stop-color="#e79a52"/></linearGradient>
+<filter id="b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>
+<clipPath id="r"><rect x="664" y="92" width="568" height="380" rx="18"/></clipPath>
+<symbol id="film" viewBox="0 0 320 180" preserveAspectRatio="none"><path fill="url(#sky)" d="M0 0h320v180H0z"/><circle cx="222" cy="104" r="26" fill="#ffe3a3"/><path fill="#2b1f4a" d="M0 128l58-44 40 30 46-52 62 62 44-28 70 44v40H0z"/><path fill="#150f2b" d="M0 154l90-22 84 20 72-18 74 20v26H0z"/></symbol>
+</defs>
+<path fill="#0b1221" d="M0 0h1280v560H0z"/>
+<g font-size="22" font-weight="700" fill="#fbfbf7"><text x="48" y="62">Projector at an angle</text><text x="664" y="62">With ScreenSpan</text></g>
+<rect x="48" y="92" width="568" height="380" rx="18" fill="#1a2338"/>
+<rect x="172" y="164" width="320" height="180" fill="#e9ecf2"/>
+<g opacity=".93" transform="matrix(1.25 .2 -.16 1.12 128 128)"><use href="#film" width="320" height="180"/></g>
+<rect x="172" y="164" width="320" height="180" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 8"/>
+<g clip-path="url(#r)"><path fill="#1a2338" d="M664 92h568v380H664z"/><path fill="url(#amb)" opacity=".62" filter="url(#b)" d="M690 118h516v292H690z"/></g>
+<rect x="780" y="156" width="336" height="196" fill="#0a0d16"/>
+<use href="#film" x="788" y="164" width="320" height="180"/>
+<g fill="#b5c1d9" font-size="18"><text x="48" y="514">The picture is crooked and spills off the screen.</text><text x="664" y="514">The movie fits the screen. Matching light fills the wall.</text></g>
+<g fill="#39455f"><rect x="66" y="420" width="70" height="34" rx="8"/><circle cx="122" cy="437" r="9" fill="#8be6dd"/><rect x="682" y="420" width="70" height="34" rx="8"/><circle cx="738" cy="437" r="9" fill="#8be6dd"/></g>
+</svg>

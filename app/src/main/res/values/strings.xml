@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ScreenSpan</string>
+    <string name="relay_channel_name">ScreenSpan stream relay</string>
+    <string name="relay_notification_title">ScreenSpan is streaming</string>
+</resources>

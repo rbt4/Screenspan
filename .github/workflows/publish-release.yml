@@ -1,0 +1,102 @@
+name: Publish signed ScreenSpan release
+
+on:
+  push:
+    branches:
+      - 'release/v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screenspan-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Check out release branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Validate release version and signing secret
+        shell: bash
+        env:
+          SCREENSPAN_KEYSTORE_PASSWORD: ${{ secrets.SCREENSPAN_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#release/v}"
+          [[ "$GITHUB_REF_NAME" == release/v* ]]
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [ -n "$SCREENSPAN_KEYSTORE_PASSWORD" ] || {
+            echo 'Missing repository secret SCREENSPAN_KEYSTORE_PASSWORD.' >&2
+            exit 1
+          }
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "TAG=v$VERSION" >> "$GITHUB_ENV"
+
+      - name: Set up Java 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+
+      - name: Install Android platform
+        shell: bash
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager 'platform-tools' 'platforms;android-36' 'build-tools;36.0.0'
+
+      - name: Set up Gradle 9.5
+        uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+        with:
+          gradle-version: '9.5.0'
+
+      - name: Test, lint, sign and verify release
+        shell: bash
+        env:
+          SCREENSPAN_KEYSTORE_PASSWORD: ${{ secrets.SCREENSPAN_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          gradle test :app:lintRelease :app:assembleRelease --stacktrace
+
+          APK="$GITHUB_WORKSPACE/ScreenSpan-v${VERSION}.apk"
+          SHA_FILE="$APK.sha256"
+          cp app/build/outputs/apk/release/app-release.apk "$APK"
+
+          AAPT="$ANDROID_HOME/build-tools/36.0.0/aapt"
+          APKSIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          "$AAPT" dump badging "$APK" | tee "$GITHUB_WORKSPACE/apk-badging.txt"
+          grep -F "package: name='com.rbt4.screenspan'" "$GITHUB_WORKSPACE/apk-badging.txt"
+          grep -F "versionName='${VERSION}'" "$GITHUB_WORKSPACE/apk-badging.txt"
+          "$AAPT" dump permissions "$APK" | tee "$GITHUB_WORKSPACE/apk-permissions.txt"
+          grep -F 'android.permission.REQUEST_INSTALL_PACKAGES' "$GITHUB_WORKSPACE/apk-permissions.txt"
+          "$APKSIGNER" verify --verbose --print-certs "$APK" | tee "$GITHUB_WORKSPACE/apk-signature.txt"
+          grep -Fi '5e2f4d616b1cf959de1fd5b14c44fb136fd1787758b4a5a77be4d1ace3d5a022' "$GITHUB_WORKSPACE/apk-signature.txt"
+          sha256sum "$APK" > "$SHA_FILE"
+          sha256sum --check "$SHA_FILE"
+
+      - name: Publish exact update assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          APK="ScreenSpan-v${VERSION}.apk"
+          SHA_FILE="$APK.sha256"
+          NOTES=$'Android-phone-only ScreenSpan release.\n\nFuture updates: open ScreenSpan on the phone and tap Update phone + Chromecast. Android requires one Install confirmation on each device. Existing calibration and settings are retained.'
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" "$SHA_FILE" --clobber
+            gh release edit "$TAG" --title "ScreenSpan $VERSION" --notes "$NOTES" --latest
+          else
+            gh release create "$TAG" "$APK" "$SHA_FILE" \
+              --target "$GITHUB_SHA" \
+              --title "ScreenSpan $VERSION" \
+              --notes "$NOTES" \
+              --latest
+          fi
