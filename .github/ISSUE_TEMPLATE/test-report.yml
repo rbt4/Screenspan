@@ -1,0 +1,32 @@
+name: Test report
+description: Tell us how ScreenSpan worked on your projector
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public, so please leave out names, addresses and anything else private.
+  - type: input
+    id: projector
+    attributes:
+      label: "Projector model"
+    validations:
+      required: true
+  - type: input
+    id: tv
+    attributes:
+      label: "TV device"
+      placeholder: "Chromecast with Google TV"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened, and what did you expect?"
+    validations:
+      required: true
+  - type: input
+    id: video
+    attributes:
+      label: "What were you playing?"
+      placeholder: "App, and video quality if you know it"
+    validations:
+      required: false
