@@ -2,26 +2,27 @@
 
 Point a projector at your screen from any angle. ScreenSpan straightens the movie to fit the screen, then fills the wall around it with matching light and colour.
 
-It runs on an Android phone and a Google TV or Chromecast. The phone takes one photo of the room to work out where the screen is.
-
-**[Test build](https://github.com/rbt4/Screenspan/releases)** · [Setup](#setup) · [Limits](#limits)
+**[Website](https://rbt4.github.io/Screenspan/)** · **[Download the test version](https://github.com/rbt4/Screenspan/releases)** · [Setup](#setup) · [Limits](#limits)
 
 ![Before: a projector at an angle throws a crooked picture. After: the movie fits the screen and matching light fills the wall. Illustration.](docs/preview.svg)
 
-> **Experimental.** The published test build is 0.1. The source here is 0.3 and has more features, but has not been fully tested on real projectors.
+> **Experimental.** The download is version 0.1. The source here is 0.3, which has not been fully tested on real projectors.
 
 ## Setup
 
+These steps are for the 0.1 download. The app goes on a Google TV or Chromecast with Google TV; the phone only needs its browser, on the same Wi-Fi.
+
 1. Turn off the projector's automatic keystone and screen fitting, and leave them off.
-2. Install the same ScreenSpan app on the phone and the TV, on the same Wi-Fi.
-3. Open ScreenSpan on both. On the phone, tap **Smart Scan** and take one photo showing the whole beam and the screen.
-4. Check the outline. Drag the corners if it is off.
+2. Install ScreenSpan on the TV and open it. It shows a test pattern and a code to scan.
+3. Scan the code with the phone and take one photo showing the whole beam and the screen.
+4. On the photo, tap the four coloured markers, then the four corners of the screen. Save.
+5. In Stremio on the TV, turn on **Always start video in external player** and choose ScreenSpan.
 
 The TV remembers this until the projector or screen moves.
 
-## Watching
+## What 0.3 adds
 
-Leave ScreenSpan open on the TV. In Stremio on the phone, start something and choose **ScreenSpan** as the external player. The phone finds the TV and sends it over.
+A phone app that finds the screen for you (Smart Scan), sends a movie from Stremio on the phone to the TV, and updates both devices. Build it from source to try it.
 
 | Effect | Around the screen |
 | --- | --- |
@@ -38,13 +39,13 @@ Leave ScreenSpan open on the TV. In Stremio on the phone, start something and ch
 ## Limits
 
 - The picture around the screen is made from the movie's edges. It is not real ScreenX footage.
-- Smart Scan depends on room light and a visible screen edge.
+- Smart Scan (0.3) depends on room light and a visible screen edge.
 - Some video formats, protected streams and subtitles may not work.
 - Subtitles are not straightened yet.
 
 ## Privacy
 
-Everything stays on your home network. The calibration photo is deleted after it is measured. The phone only accepts control requests from its paired TV, and only relays the stream you chose.
+The room setup happens on your home network. In 0.3, the calibration photo is deleted after it is measured, and the phone only accepts control requests from its paired TV, and only relays the stream you chose.
 
 ## For developers
 

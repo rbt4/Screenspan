@@ -6,6 +6,8 @@ mkdir -p "$out"
 if [[ -n $(ls -A "$out") ]]; then echo 'Use an empty output directory.' >&2; exit 1; fi
 install -Dm644 docs/index.html "$out/index.html"
 install -Dm644 docs/preview.svg "$out/preview.svg"
+install -Dm644 docs/icon.svg "$out/icon.svg"
+install -Dm644 docs/share.jpg "$out/share.jpg"
 python3 - "$out" <<'PYTHON'
 from html.parser import HTMLParser
 from pathlib import Path
